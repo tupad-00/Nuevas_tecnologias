@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberTech</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<header>
+  <h1>CYBERTECH</h1>
+  <p>Tecnologías del futuro</p>
+</header>
+
+<section class="search-container">
+  <input type="text" id="searchInput" placeholder="Buscar tecnología...">
+</section>
+
+<section id="cardsContainer" class="cards"></section>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
+const cardsContainer = document.getElementById('cardsContainer');
+const searchInput = document.getElementById('searchInput');
+
+function renderCards(data) {
+  cardsContainer.innerHTML = '';
+
+  data.forEach(item => {
+    const card = document.createElement('div');
+    card.classList.add('card');
+
+    card.innerHTML = `
+      <h2>${item.title}</h2>
+      <p>${item.description}</p>
+    `;
+
+    cardsContainer.appendChild(card);
+  });
+}
+
+renderCards(technologies);
+
+searchInput.addEventListener('input', (e) => {
+  const value = e.target.value.toLowerCase();
+
+  const filtered = technologies.filter(item =>
+    item.title.toLowerCase().includes(value)
+  );
+
+  renderCards(filtered);
+});
+* {
+  backdrop-filter: blur(15px);
+  transition: 0.35s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,255,255,0.1), rgba(255,0,255,0.05));
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(0,255,255,0.4);
+  box-shadow: 0 0 35px rgba(0,255,255,0.2);
+}
+
+.card h2 {
+  font-family: 'Orbitron', sans-serif;
+  color: #00ffff;
+  margin-bottom: 18px;
+  font-size: 1.4rem;
+  position: relative;
+  z-index: 2;
+}
+
+.card p {
+  line-height: 1.7;
+  opacity: 0.9;
+  position: relative;
+  z-index: 2;
+}
+
+@media(max-width: 768px) {
+  body {
+    padding: 20px;
+  }
+
+  header h1 {
+    font-size: 2.5rem;
+  }
+}
+const technologies = [
+  {
+    title: "Inteligencia Artificial",
+    description: "La inteligencia artificial (IA) es una rama de la informática que permite a máquinas y sistemas simular la inteligencia humana para realizar tareas como razonar, aprender, solucionar problemas y tomar decisiones."
+  },
+
+  {
+    title: "Robótica",
+    description: "La robótica combina ingeniería, electrónica e inteligencia artificial para diseñar y construir robots capaces de realizar tareas automatizadas."
+  },
+
+  {
+    title: "Biotecnología",
+    description: "La biotecnología utiliza organismos vivos y sistemas biológicos para crear soluciones en salud, agricultura, industria y medio ambiente."
+  },
+
+  {
+    title: "Armas Tecnológicas",
+    description: "Las armas tecnológicas modernas utilizan inteligencia artificial, drones, energía dirigida y sistemas avanzados para operaciones de defensa y seguridad."
+  }
+];
